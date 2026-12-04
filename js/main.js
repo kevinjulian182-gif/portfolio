@@ -97,7 +97,7 @@ function openModal(p) {
 
   const tagsEl = document.getElementById('modal-tags');
   let tagsHtml = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
-  if (p.behanceUrl) tagsHtml += `<a href="${p.behanceUrl}" target="_blank" class="modal-tag" style="border-color:var(--accent);color:var(--accent);">Ver en Behance ↗</a>`;
+  if (p.behanceUrl) tagsHtml += `<a href="${p.behanceUrl}" target="_blank" class="modal-tag" style="border-color:var(--accent);color:var(--accent);">Ver en Behance</a>`;
   tagsEl.innerHTML = tagsHtml;
 
   const figmaBlock = document.getElementById('modal-figma');
@@ -144,7 +144,7 @@ function renderProjects(filter = 'all') {
       <div class="project-thumb">
         ${thumbHtml}
         <div class="project-overlay" aria-hidden="true">
-          <span class="project-overlay-link">${currentLang === 'en' ? 'View project' : 'Ver proyecto'} &rarr;</span>
+          <span class="project-overlay-link">${currentLang === 'en' ? 'View project' : 'Ver proyecto'}</span>
         </div>
       </div>
       <div class="project-info">
@@ -294,9 +294,11 @@ function renderIA() {
   if (!lista) return;
 
   const practicas = s.aiPractices || [];
+  /* Fila por práctica, título a la izquierda y texto a la derecha.
+     La parrilla numerada de cuatro casillas que había antes es el
+     formato más reconocible de las páginas generadas. */
   lista.innerHTML = practicas.map((p, i) => `
     <li class="ia-practica" style="--i:${i}">
-      <span class="ia-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <h3 class="ia-practica-titulo">${en && p.tituloEn ? p.tituloEn : p.titulo}</h3>
       <p class="ia-practica-texto">${en && p.textoEn ? p.textoEn : p.texto}</p>
     </li>`).join('');

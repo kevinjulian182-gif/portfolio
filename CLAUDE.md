@@ -95,9 +95,11 @@ navegador → POST /api/contacto (JSON)
 - Dirección: **editorial impresa**. Papel y tinta, filetes (1px) en vez de cajas y sombras,
   retícula uniforme, un solo acento. La interfaz se aparta para que el color lo pongan
   las piezas del portafolio.
-- Tipografía: **Fraunces** (display, con los ejes WONK y SOFT activados) + **Instrument Sans**
-  (UI/texto) + mono del sistema para metadatos (índices, años, etiquetas). Sustituyeron a
-  Newsreader + Archivo, que eran correctas pero neutras.
+- Tipografía: **Inter**, una sola familia para todo. La jerarquía la hacen el tamaño, el
+  peso (400 / 500 / 650) y el espacio, no una segunda tipografía decorativa. Sustituyó a
+  Fraunces + Instrument Sans por pedido explícito: de las más usadas de Google Fonts y sin
+  serifas. Dentro de ese grupo también están Poppins y Montserrat, que son justo las que
+  delatan una plantilla — por eso Inter.
 - Paleta clara (por defecto): papel `#F4F1EA`, tinta `#1B1A16`, filete `#D6D0C2`,
   acento vermellón `#B23A1E`.
 - Paleta oscura: fondo `#121210`, texto `#E9E5DA`, filete `#302E28`, acento `#E0714E`.
@@ -115,6 +117,16 @@ navegador → POST /api/contacto (JSON)
   en vez de un eslogan del tipo "diseño que conecta".
 - **Ojo con los ornamentos simétricos** (filete–etiqueta–filete) y las versalitas muy
   espaciadas: son el tic visual más reconocible de las plantillas generadas por IA.
+
+### Rasgos que se quitaron a propósito (no reintroducir)
+Todos son marcas reconocibles de página generada:
+- Versalitas muy abiertas en los rótulos (`.label` va en minúscula y sin espaciar).
+- Una palabra del titular pintada en color de acento, en itálica (`<em>` hereda todo).
+- Números ornamentales delante de cada sección (`data-num`, ya no existe).
+- Animaciones infinitas por decoración (el punto de «disponible» ya no late).
+- Flechas en botones y enlaces.
+- Parrillas de cuatro casillas numeradas: la sección de IA va en filas, título a la
+  izquierda y texto a la derecha.
 
 ### Decisiones orientadas a que lo contraten
 Research: NN/g (204 hiring managers) y UXfolio 2026. Lo que mandó el diseño:
@@ -161,6 +173,15 @@ lanzar ningún error en consola.
 - Editor de la sección de IA (prácticas, herramientas y límite, ES/EN)
 - Aviso de qué casos de estudio siguen marcados como borrador
 - Copia de seguridad: vuelca todo a un `data.js` descargable
+
+## Textos
+El inglés está reescrito para que suene a alguien escribiendo sobre su propio trabajo, no
+a una traducción. Si se añaden cadenas nuevas, evitar los calcos que había: «I work the
+whole system», «conceptualization», «make a positive impact».
+
+**Ojo con las claves duplicadas en `i18n`.** `contact.subject` llegó a estar dos veces por
+idioma y ganaba la vieja, así que el rótulo decía «Servicio de interés» sobre opciones que
+ya eran de empleo. Si algo no cambia al editarlo, buscar la clave repetida antes que nada.
 
 ## Contacto real del cliente
 - Email: kevinjulian182@gmail.com

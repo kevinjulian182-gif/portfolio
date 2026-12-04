@@ -1372,3 +1372,150 @@ footer {
   .ia-practica, .ia-pie { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 }
 
+
+/* ══════════════════════════════════════════════════════════════
+   CURSOR PERSONALIZADO
+
+   Un punto que sigue al ratón al instante y un anillo que llega
+   con retardo. El cursor del sistema solo se oculta donde no hace
+   falta: sobre texto y campos de formulario vuelve, porque ahí se
+   necesita ver la barra de inserción.
+══════════════════════════════════════════════════════════════ */
+.cursor-punto,
+.cursor-anillo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;          /* nunca intercepta un clic */
+  opacity: 0;
+  transition: opacity 200ms var(--ease-suave);
+  will-change: transform;
+}
+
+.cursor-visible .cursor-punto,
+.cursor-visible .cursor-anillo { opacity: 1; }
+
+.cursor-punto {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cursor-anillo {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 50%;
+  transition:
+    opacity 200ms var(--ease-suave),
+    width 280ms var(--ease-salida),
+    height 280ms var(--ease-salida),
+    border-color 280ms var(--ease-suave),
+    background-color 280ms var(--ease-suave);
+}
+
+/* Sobre algo pulsable el anillo crece y se tiñe. */
+.cursor-activo .cursor-anillo {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.cursor-activo .cursor-punto { opacity: 0; }
+
+.cursor-pulsado .cursor-anillo { width: 24px; height: 24px; }
+
+/* Sobre texto o campos, fuera el invento. */
+.cursor-texto .cursor-punto,
+.cursor-texto .cursor-anillo { opacity: 0; }
+
+/* El cursor del sistema se oculta solo donde se sustituye. */
+.con-cursor,
+.con-cursor a,
+.con-cursor button,
+.con-cursor [role="button"],
+.con-cursor .project-card { cursor: none; }
+
+.con-cursor input,
+.con-cursor textarea,
+.con-cursor select,
+.con-cursor [contenteditable="true"] { cursor: auto; }
+
+/* Sin puntero fino (táctil) o con movimiento reducido no se monta
+   nada; esto es el seguro por si el CSS llega antes que el JS. */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-punto, .cursor-anillo { display: none !important; }
+  .con-cursor, .con-cursor * { cursor: auto; }
+  .con-cursor a, .con-cursor button,
+  .con-cursor [role="button"], .con-cursor .project-card { cursor: pointer; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   EFECTOS
+══════════════════════════════════════════════════════════════ */
+
+/* ── Progreso de lectura ── */
+.progreso-lectura {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 200;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ── Botones magnéticos ──
+   La transición se queda fuera de mousemove: el JS escribe transform
+   en cada cuadro y una transición ahí pelearía con él. Solo al
+   soltar, que es cuando conviene que vuelva suave. */
+.btn-primary, .btn-outline, .cv-download {
+  transition:
+    transform 420ms var(--ease-salida),
+    background-size 420ms var(--ease-salida),
+    color 300ms var(--ease-suave),
+    border-color 300ms var(--ease-suave);
+}
+
+/* ── Revelado de las miniaturas ──
+   La imagen entra desde un recorte, no desde opacidad sola: se nota
+   como una pieza que se descubre y no como un elemento que parpadea. */
+.js-motion .project-thumb {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms var(--ease-salida);
+}
+
+.js-motion .project-thumb.descubierta { clip-path: inset(0 0 0 0); }
+
+.js-motion .project-thumb .project-thumb-img {
+  transform: scale(1.12);
+  transition:
+    transform 1100ms var(--ease-salida),
+    opacity 600ms var(--ease-suave);
+}
+
+.js-motion .project-thumb.descubierta .project-thumb-img { transform: scale(1); }
+
+/* El hover vuelve a mandar una vez descubierta. */
+.js-motion .project-card:hover .project-thumb.descubierta .project-thumb-img {
+  transform: scale(1.045);
+}
+
+/* ── Sin movimiento ──
+   Se repone todo lo que estos efectos dejan oculto. */
+@media (prefers-reduced-motion: reduce) {
+  .progreso-lectura { display: none !important; }
+
+  .js-motion .project-thumb {
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .js-motion .project-thumb .project-thumb-img {
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-primary, .btn-outline, .cv-download { transform: none !important; }
+}

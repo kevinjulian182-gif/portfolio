@@ -128,6 +128,22 @@ Todos son marcas reconocibles de página generada:
 - Parrillas de cuatro casillas numeradas: la sección de IA va en filas, título a la
   izquierda y texto a la derecha.
 
+### Cursor y efectos (`js/cursor.js`, `js/efectos.js`)
+Van en módulos aparte para poder quitarlos sin tocar nada más. Condiciones que
+cumplen, y que no hay que romper al editarlos:
+- Solo con `(pointer: fine)`. En táctil no se montan.
+- Se apagan con `prefers-reduced-motion`, y el CSS repone lo que ocultaban.
+- El cursor del sistema **vuelve** sobre `input`, `textarea`, `select` y
+  `contenteditable`: ahí hace falta ver la barra de inserción.
+- `pointer-events: none` en los dos elementos del cursor, y `aria-hidden`.
+- Nada se calcula en el evento de ratón o de scroll: todo pasa por
+  `requestAnimationFrame`.
+
+**Trampa que ya costó una depuración:** el revelado observa la `.project-card`, no la
+`.project-thumb`. La miniatura se oculta con `clip-path`, lo que la deja con altura
+visible cero, así que un `IntersectionObserver` sobre ella nunca dispara — espera a verla
+para poder mostrarla. La tarjeta no está recortada.
+
 ### Decisiones orientadas a que lo contraten
 Research: NN/g (204 hiring managers) y UXfolio 2026. Lo que mandó el diseño:
 - **Trabajo real primero.** `PROJECTS` va ordenado con los encargos de cliente antes que
@@ -158,9 +174,29 @@ lanzar ningún error en consola.
   dónde Kevin NO delega. Vive en `SITE.aiPractices` / `aiTools` / `aiLimit`, bilingüe.
 - **Formulario de contacto real** (Netlify Forms): valida, envía de verdad y, si falla,
   ofrece el correo directo en vez de fingir que se envió
-- **`/cv.html`**: hoja de vida generada desde `EXPERIENCE`, `EDUCATION`, `CERTIFICATIONS`
-  y `TOOLS`, con hoja de impresión A4. El botón del sitio lleva ahí; si Kevin sube su
-  propio PDF (`SITE.cvUrl`), ese tiene prioridad.
+- **`/cv.html`**: hoja de vida **con normas ATS**, generada desde `EXPERIENCE`,
+  `EDUCATION`, `CERTIFICATIONS` y los bloques `SITE.cvHeadline` / `cvSummary` /
+  `cvSkills` / `cvLanguages`. El botón del sitio lleva ahí; si Kevin sube su propio PDF
+  (`SITE.cvUrl`), ese tiene prioridad.
+
+### Qué hace que el CV pase un filtro automático (no romper)
+- **Una sola columna.** Es la causa más común de que un ATS lea mal un CV: el analizador
+  cruza las dos columnas y mezcla cargos con aptitudes.
+- Encabezados estándar: Perfil profesional, Aptitudes, Experiencia laboral, Educación,
+  Certificaciones, Idiomas.
+- Un solo formato de fecha en todos los datos (`May 2025 – Actualidad`).
+- **Delimitadores dentro del texto, no en el CSS.** Cada dato de contacto lleva su
+  etiqueta (`Correo:`, `Teléfono:`) y cada certificación una viñeta: al extraer el PDF las
+  líneas se juntan sin separador y quedarían como una sola cadena.
+- El bloque de aptitudes usa el nombre exacto de cada herramienta. Un filtro busca la
+  cadena «Figma», no «herramientas de diseño».
+- Sin tablas, sin cajas de texto, sin texto dentro de imágenes.
+- Se verifica con `pdftotext -enc UTF-8`: orden de lectura, acentos y palabras clave.
+
+**Regla de contenido:** solo entran términos que la experiencia real de Kevin respalde.
+Quedaron fuera a propósito `responsive`, `usabilidad` y `design system` en sentido
+estricto. Meter una palabra que no sabe defender lo pasaría el filtro para hundirlo en la
+entrevista.
 - Sistema de movimiento propio (CSS + IntersectionObserver), con reduced-motion
 
 **Panel (`/admin.html`)**

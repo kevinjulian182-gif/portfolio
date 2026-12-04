@@ -244,6 +244,32 @@
           <div id="ia-practicas-editor"></div>
         </div>
 
+
+        <div class="card mt-2">
+          <div class="card-header-row"><h3 class="card-title">CV — titular, perfil y aptitudes</h3></div>
+          <p class="hint mb-05">Lo que lee un filtro automático (ATS). El titular y el perfil pesan más que el resto, así que ahí van los términos principales. Adáptalos a cada oferta: copia las palabras tal como las escribe el anuncio.</p>
+          <div class="form-grid">
+            <div class="field-group col-2">
+              <label for="cv-headline">Titular (el puesto, con su nombre exacto)</label>
+              <input type="text" id="cv-headline" placeholder="Diseñador Gráfico y Diseñador UX/UI" />
+            </div>
+            <div class="field-group col-2">
+              <label for="cv-summary">Perfil profesional</label>
+              <textarea id="cv-summary" rows="5"></textarea>
+            </div>
+            <div class="field-group col-2">
+              <label for="cv-languages">Idiomas</label>
+              <input type="text" id="cv-languages" />
+            </div>
+          </div>
+          <div class="card-header-row mt-1">
+            <h3 class="card-title">Aptitudes por grupo</h3>
+            <button type="button" class="btn-outline sm" id="btn-add-apt">+ Agregar grupo</button>
+          </div>
+          <p class="hint mb-05">Usa el nombre exacto de cada herramienta: un filtro busca «Figma», no «herramientas de diseño». No metas nada que no sepas defender en una entrevista.</p>
+          <div id="cv-aptitudes-editor"></div>
+        </div>
+
         <div id="textos-editor"></div>
       </div>
 

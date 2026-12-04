@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV — Kevin Navarrete · Diseñador gráfico y UX/UI</title>
-  <meta name="description" content="Currículum de Kevin Julian Navarrete Rodríguez. Diseñador gráfico y UX/UI con más de 5 años de experiencia. Bogotá, Colombia. Disponible para trabajo remoto." />
+  <title>CV — Kevin Navarrete · Diseñador Gráfico y Diseñador UX/UI</title>
+  <meta name="description" content="Currículum de Kevin Julian Navarrete Rodríguez. Diseñador gráfico y UX/UI con más de cinco años de experiencia en Figma, identidad visual, prototipado y HTML/CSS. Bogotá, Colombia. Disponible para trabajo remoto." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,66 +14,65 @@
 </head>
 <body class="pagina-cv">
 
-  <!-- Barra de acciones: no se imprime -->
   <div class="cv-barra no-imprimir">
-    <a href="/" class="cv-volver">&larr; Volver al portafolio</a>
-    <div class="cv-acciones">
-      <button type="button" class="btn-outline" id="btn-imprimir">Descargar en PDF</button>
-    </div>
+    <a href="/" class="cv-volver">Volver al portafolio</a>
+    <button type="button" class="btn-outline" id="btn-imprimir">Descargar en PDF</button>
   </div>
 
+  <p class="cv-aviso no-imprimir">
+    Este currículum está maquetado en una sola columna, con encabezados
+    estándar y texto seleccionable, para que lo lean correctamente los
+    sistemas de seguimiento de candidatos (ATS).
+  </p>
+
+  <!-- Una sola columna de principio a fin. Las disposiciones a dos
+       columnas son la causa más común de que un ATS lea mal un CV:
+       el analizador cruza las dos y mezcla cargos con aptitudes. -->
   <main class="cv-hoja" id="cv">
+
     <header class="cv-cabecera">
-      <div>
-        <h1 class="cv-nombre">Kevin Julian Navarrete Rodríguez</h1>
-        <p class="cv-rol">Diseñador gráfico y UX/UI</p>
-      </div>
+      <h1 class="cv-nombre">Kevin Julian Navarrete Rodríguez</h1>
+      <p class="cv-rol" id="cv-titular"></p>
       <ul class="cv-contacto">
-        <li><a href="mailto:kevinjulian182@gmail.com">kevinjulian182@gmail.com</a></li>
-        <li><a href="tel:+573138089302">+57 313 808 9302</a></li>
-        <li>Bogotá, Colombia · GMT-5</li>
-        <li><a href="https://kevinnavarrete.netlify.app">kevinnavarrete.netlify.app</a></li>
-        <li><a href="https://www.behance.net/kevinnavarrete1">behance.net/kevinnavarrete1</a></li>
-        <li><a href="https://www.linkedin.com/in/kevin-navarrrete/">linkedin.com/in/kevin-navarrrete</a></li>
+        <li>Ubicación: Bogotá, Colombia (GMT-5). Disponible para trabajo remoto.</li>
+        <li>Correo: kevinjulian182@gmail.com</li>
+        <li>Teléfono: +57 313 808 9302</li>
+        <li>Portafolio: kevinnavarrete.netlify.app</li>
+        <li>LinkedIn: linkedin.com/in/kevin-navarrrete</li>
+        <li>Behance: behance.net/kevinnavarrete1</li>
       </ul>
     </header>
 
     <section class="cv-bloque">
-      <h2>Perfil</h2>
+      <h2>Perfil profesional</h2>
       <p class="cv-perfil" id="cv-perfil"></p>
     </section>
 
     <section class="cv-bloque">
-      <h2>Experiencia</h2>
+      <h2>Aptitudes</h2>
+      <div id="cv-aptitudes"></div>
+    </section>
+
+    <section class="cv-bloque">
+      <h2>Experiencia laboral</h2>
       <div id="cv-experiencia"></div>
     </section>
 
-    <section class="cv-bloque cv-dos">
-      <div>
-        <h2>Formación</h2>
-        <div id="cv-formacion"></div>
-      </div>
-      <div>
-        <h2>Certificaciones</h2>
-        <ul class="cv-lista" id="cv-certificaciones"></ul>
-      </div>
+    <section class="cv-bloque">
+      <h2>Educación</h2>
+      <div id="cv-formacion"></div>
     </section>
 
-    <section class="cv-bloque cv-dos">
-      <div>
-        <h2>Herramientas</h2>
-        <p class="cv-herramientas" id="cv-herramientas"></p>
-      </div>
-      <div>
-        <h2>Inteligencia artificial</h2>
-        <p class="cv-herramientas" id="cv-ia"></p>
-      </div>
+    <section class="cv-bloque">
+      <h2>Certificaciones</h2>
+      <ul class="cv-lista" id="cv-certificaciones"></ul>
     </section>
 
     <section class="cv-bloque">
       <h2>Idiomas</h2>
-      <p class="cv-herramientas">Español (nativo) · Inglés (lectura técnica y documentación)</p>
+      <p class="cv-texto" id="cv-idiomas"></p>
     </section>
+
   </main>
 
   <script src="js/remoto.js"></script>
@@ -87,43 +86,35 @@
   }
 
   function pintarCV() {
-    const t = getI18n().es || i18n.es;
+    const s = getSite();
 
-    document.getElementById('cv-perfil').textContent =
-      t['hero.sub'] || '';
+    document.getElementById('cv-titular').textContent =
+      s.cvHeadline || 'Diseñador Gráfico y Diseñador UX/UI';
+    document.getElementById('cv-perfil').textContent = s.cvSummary || '';
+    document.getElementById('cv-idiomas').textContent = s.cvLanguages || '';
+
+    /* Las aptitudes van en texto corrido, con el nombre exacto de cada
+       herramienta. Un filtro busca la cadena "Figma"; una lista de
+       iconos o una tabla no le dicen nada. */
+    document.getElementById('cv-aptitudes').innerHTML =
+      (s.cvSkills || []).map(g => `
+        <p class="cv-aptitud"><strong>${esc(g.grupo)}:</strong> ${esc(g.items)}</p>`).join('');
 
     document.getElementById('cv-experiencia').innerHTML = getExperience().map(e => `
       <article class="cv-item">
-        <div class="cv-item-cab">
-          <h3>${esc(e.title)}</h3>
-          <span class="cv-periodo">${esc(e.period)}</span>
-        </div>
-        <p class="cv-empresa">${esc(e.company)}</p>
+        <h3 class="cv-puesto">${esc(e.title)}</h3>
+        <p class="cv-empresa">${esc(e.company)} | ${esc(e.period)}</p>
         ${e.desc ? `<p class="cv-desc">${esc(e.desc)}</p>` : ''}
       </article>`).join('');
 
     document.getElementById('cv-formacion').innerHTML = getEducation().map(e => `
       <article class="cv-item">
-        <div class="cv-item-cab">
-          <h3>${esc(e.title)}</h3>
-          <span class="cv-periodo">${esc(e.period)}</span>
-        </div>
-        <p class="cv-empresa">${esc(e.company)}</p>
+        <h3 class="cv-puesto">${esc(e.title)}</h3>
+        <p class="cv-empresa">${esc(e.company)} | ${esc(e.period)}</p>
       </article>`).join('');
 
     document.getElementById('cv-certificaciones').innerHTML = getCertifications().map(c => `
-      <li><strong>${esc(c.name)}</strong> — ${esc(c.platform)}, ${esc(c.year)}</li>`).join('');
-
-    // La IA va aparte de las demás herramientas: mezclarla en la misma
-    // lista la deja como un icono más y es justo lo que hay que evitar.
-    const herramientas = getTools().filter(x => !/^IA\b|inteligencia artificial/i.test(x));
-    document.getElementById('cv-herramientas').textContent = herramientas.join(' · ');
-
-    const ia = (getSite().aiTools && getSite().aiTools.length)
-      ? getSite().aiTools
-      : ['Claude', 'ChatGPT', 'Gemini'];
-    document.getElementById('cv-ia').textContent =
-      ia.join(' · ') + ' — integradas en el flujo de trabajo diario: exploración de concepto, redacción de microcopy, maquetación asistida y revisión de accesibilidad.';
+      <li>&bull; ${esc(c.name)} — ${esc(c.platform)}, ${esc(c.year)}</li>`).join('');
   }
 
   document.getElementById('btn-imprimir').addEventListener('click', () => window.print());

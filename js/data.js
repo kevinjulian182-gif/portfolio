@@ -406,49 +406,49 @@ const TOOLS = ["Figma","Adobe Illustrator","Photoshop","Adobe XD","InDesign","Co
 // ── EXPERIENCIA: descripciones completas del CV, sin resumir ──
 const EXPERIENCE = [
   {
-    period: "Mayo 2025 — Actualidad",
+    period: "May 2025 – Actualidad",
     title: "Diseñador Gráfico & Diseñador Web UX/UI",
     company: "H2A",
     desc: "Especialista en el diseño y estructuración de experiencias de aprendizaje virtual e inducciones corporativas, transformando contenidos complejos en materiales interactivos y visualmente atractivos. Responsable de la creación de piezas de marketing educativo (banners, mailing y redes sociales) en Adobe Illustrator, complementando esta labor con la maquetación de interfaces web mediante HTML y CSS. Integro herramientas de IA para optimizar los flujos de trabajo, logrando productos digitales innovadores que combinan la pedagogía visual con una implementación técnica eficiente y moderna."
   },
   {
-    period: "Oct 2022 — Mayo 2025",
+    period: "Oct 2022 – May 2025",
     title: "Diseñador Web UX/UI",
     company: "BlueCaribu",
     desc: "Lideré la conceptualización y arquitectura de interfaces mediante el uso de Figma para la creación de prototipos de alta fidelidad. Ejecuté la maquetación técnica utilizando HTML y CSS (Sass), logrando optimizar la escalabilidad y el rendimiento de las plataformas internas de la compañía. Mi flujo de trabajo integró la IA como una herramienta estratégica para la generación de código eficiente y la aceleración de los ciclos de desarrollo, enfocándome siempre en la mejora continua de la experiencia de usuario para entregar productos digitales intuitivos y técnicamente robustos."
   },
   {
-    period: "Jun 2023 — Dic 2023",
+    period: "Jun 2023 – Dic 2023",
     title: "Diseñador Gráfico & Diseñador Web UX/UI",
     company: "Lookers",
     desc: "En Lookers, colaboraba estrechamente con diversos clientes de la empresa, desempeñando un papel clave en el diseño de elementos para redes sociales, campañas de mail marketing, banners web y la edición de videos. Además, llevaba a cabo análisis de experiencia de usuario y diseño de interfaz de usuario en las páginas de los clientes. Basándome en los resultados de estos análisis, implementaba rediseños que mejoraban significativamente la experiencia del usuario en dichas páginas."
   },
   {
-    period: "May 2022 — Dic 2022",
+    period: "May 2022 – Dic 2022",
     title: "Diseñador Gráfico",
     company: "Logyca",
     desc: "Lideré la creación y el despliegue de la identidad visual para canales digitales, incluyendo redes sociales, campañas de email marketing y el diseño estratégico de landing pages. Mi gestión se centró en el desarrollo de piezas gráficas de alto impacto bajo estándares corporativos rigurosos, garantizando una estética profesional en cada punto de contacto. Logré potenciar la presencia digital de la marca mediante soluciones visuales atractivas que equilibraron la funcionalidad con una comunicación visual efectiva."
   },
   {
-    period: "May 2022 — Sep 2022",
+    period: "May 2022 – Sep 2022",
     title: "Diseñador Web UX/UI",
     company: "Adasoft",
     desc: "Desarrollé prototipos de alta fidelidad mediante el uso avanzado de Figma y Webflow, traduciendo historias de usuario en interfaces funcionales y centradas en el humano. Ejecuté metodologías de investigación para identificar con precisión necesidades de información y puntos de dolor, transformando estos hallazgos en soluciones de diseño validadas que aseguraron la alineación entre los requerimientos técnicos y las expectativas reales de los usuarios finales."
   },
   {
-    period: "Jun 2021 — May 2022",
+    period: "Jun 2021 – May 2022",
     title: "Diseñador Gráfico",
     company: "Tech Education S.A.",
     desc: "Me desempeñé como diseñador de material e-learning utilizando el programa Articulate Storyline. Mi labor consistió en la creación de presentaciones de masters universitarios que incorporaban gráficos interactivos, actividades, videos e imágenes, centrándome especialmente en la experiencia del estudiante. Mi objetivo era desarrollar contenido interactivo e intuitivo que optimizara el proceso de aprendizaje."
   },
   {
-    period: "Feb 2021 — Mar 2022",
+    period: "Feb 2021 – Mar 2022",
     title: "Diseñador Gráfico",
     company: "Lujos la Gran Colombia",
     desc: "Me desempeñé como diseñador, especializándome en la creación de diseños a gran formato, que abarcaban desde vallas publicitarias hasta banners y diversas formas de publicidad. Además, tuve la responsabilidad de diseñar avisos reglamentarios y llevar a cabo proyectos de decoración de interiores utilizando vinilo y frost."
   },
   {
-    period: "Oct 2020 — Feb 2021",
+    period: "Oct 2020 – Feb 2021",
     title: "Diseñador Gráfico & Community Manager",
     company: "Agencia Item",
     desc: "Llevé a cabo estrategias publicitarias en Facebook Business y gestionando la interacción con los seguidores. Mi responsabilidad incluyó la ejecución de marketing de contenido, así como el diseño de materiales a gran formato, tarjetas de presentación, folletos y banners publicitarios."
@@ -457,13 +457,13 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   {
-    period: "2020 — 2022",
+    period: "2020 – 2022",
     title: "Tecnología en Producción Gráfica para Medios Publicitarios",
     company: "Politécnico Santa Fe de Bogotá",
     desc: "Tecnología en producción gráfica para medios publicitarios. Formación integral en comunicación visual, diseño editorial, producción de medios impresos y digitales."
   },
   {
-    period: "2018 — 2019",
+    period: "2018 – 2019",
     title: "Técnico en Sistemas",
     company: "SENA",
     desc: "Formación técnica en sistemas computacionales, base tecnológica que complementa la visión técnica aplicada al desarrollo y maquetación de interfaces digitales."
@@ -494,6 +494,45 @@ const SITE = {
      Escrita a partir de lo que ya consta en la experiencia real —
      en H2A integra IA en los flujos de trabajo, en BlueCaribu la usó
      para generar código y acortar ciclos. Editable desde el panel. */
+  /* ── CV con normas ATS ──────────────────────────────────────
+     El titular y el perfil pesan más que el resto para un filtro
+     automático, así que ahí van los términos principales. Las
+     aptitudes van en texto plano y con el nombre exacto de cada
+     herramienta: un filtro busca "Figma", no "herramientas de diseño".
+
+     Todo lo que está aquí sale de la experiencia real de Kevin. Si se
+     añade un término que no sabría defender en una entrevista, pasar
+     el filtro deja de ser una ventaja. */
+  cvHeadline: "Diseñador Gráfico y Diseñador UX/UI",
+  cvHeadlineEn: "Graphic Designer and UX/UI Designer",
+
+  cvSummary: "Diseñador gráfico y UX/UI con más de cinco años de experiencia en identidad visual, diseño de interfaces y contenido e-learning. Trabajo en Figma desde la investigación de usuarios y la arquitectura de información hasta wireframes y prototipos de alta fidelidad, y llevo la maquetación a HTML, CSS y Sass. Experiencia en sistemas de marca, diseño editorial, piezas para redes sociales, email marketing y landing pages. Integro herramientas de IA en el flujo de trabajo diario. Disponible para trabajo remoto desde Bogotá, Colombia (GMT-5).",
+  cvSummaryEn: "Graphic and UX/UI designer with over five years of experience in visual identity, interface design and e-learning content. I work in Figma from user research and information architecture through to wireframes and high-fidelity prototypes, and take the build into HTML, CSS and Sass. Experience with brand systems, editorial design, social media assets, email marketing and landing pages. I use AI tools in my daily workflow. Available for remote work from Bogotá, Colombia (GMT-5).",
+
+  cvSkills: [
+    { grupo: "Diseño UX/UI",
+      grupoEn: "UX/UI Design",
+      items: "UX Design, UI Design, Investigación de usuarios (User Research), Arquitectura de información, Wireframing, Prototipado de alta fidelidad, Flujos de usuario, Rediseño de producto, Accesibilidad web (contraste y textos alternativos)" },
+    { grupo: "Diseño gráfico y marca",
+      grupoEn: "Graphic Design and Branding",
+      items: "Identidad visual, Sistemas de marca, Manual de marca, Diseño de logotipo, Diseño editorial, Packaging, Piezas para redes sociales, Email marketing, Landing pages, Diseño publicitario" },
+    { grupo: "Herramientas",
+      grupoEn: "Tools",
+      items: "Figma, Adobe Illustrator, Adobe Photoshop, Adobe XD, Adobe InDesign, After Effects, Premiere Pro, CorelDRAW, Webflow, Articulate Storyline" },
+    { grupo: "Desarrollo front-end",
+      grupoEn: "Front-end",
+      items: "HTML5, CSS3, Sass, SCSS, Maquetación web" },
+    { grupo: "E-learning",
+      grupoEn: "E-learning",
+      items: "Diseño instruccional, Articulate Storyline, Contenido interactivo, Inducciones corporativas" },
+    { grupo: "Inteligencia artificial",
+      grupoEn: "Artificial Intelligence",
+      items: "Claude, ChatGPT, Gemini, Flujos de trabajo asistidos por IA, Generación de código asistida" }
+  ],
+
+  cvLanguages: "Español (nativo). Inglés (lectura técnica y documentación).",
+  cvLanguagesEn: "Spanish (native). English (technical reading and documentation).",
+
   aiTools: ["Claude", "ChatGPT", "Gemini"],
 
   aiPractices: [

@@ -746,6 +746,7 @@ function initTextos() {
   document.getElementById('site-cv').value       = site.cvUrl || '';
   initSubidaRetrato();
   initIA();
+  initCVats();
 
   if (filtro) {
     let t;
@@ -766,7 +767,7 @@ function initTextos() {
     guardar(saveSection('site', Object.assign({}, getSite(), {
       portrait: document.getElementById('site-portrait').value.trim(),
       cvUrl:    document.getElementById('site-cv').value.trim(),
-    }, leerIA())));
+    }, leerIA(), leerCV())));
 
     showToast('✓ Textos y archivos guardados');
   });
@@ -977,6 +978,66 @@ function initMensajes() {
   boton.dataset.listo = '1';
   boton.addEventListener('click', cargarMensajes);
   cargarMensajes();
+}
+
+
+/* ── CV con normas ATS ─────────────────────────────────────────
+   Vive en SITE, que ya está en la lista blanca del servidor. */
+function filaApt(i, g) {
+  return `
+    <div class="ia-fila" data-idx="${i}">
+      <div class="ia-fila-cab">
+        <code class="texto-clave">grupo ${String(i + 1).padStart(2, '0')}</code>
+        <button type="button" class="btn-icon-sm del" title="Eliminar"
+          onclick="confirmDelete(()=>{this.closest('.ia-fila').remove()})">✕</button>
+      </div>
+      <div class="field-group">
+        <label>Nombre del grupo</label>
+        <input type="text" class="apt-inp" data-campo="grupo" value="${escaparHtml(g.grupo || '')}" />
+      </div>
+      <div class="field-group">
+        <label>Términos, separados por coma</label>
+        <textarea class="apt-inp" data-campo="items" rows="2">${escaparHtml(g.items || '')}</textarea>
+      </div>
+    </div>`;
+}
+
+function renderAptEditor() {
+  const cont = document.getElementById('cv-aptitudes-editor');
+  if (!cont) return;
+  cont.innerHTML = (getSite().cvSkills || []).map((g, i) => filaApt(i, g)).join('');
+}
+
+function leerCV() {
+  const grupos = [...document.querySelectorAll('#cv-aptitudes-editor .ia-fila')].map(f => {
+    const o = {};
+    f.querySelectorAll('.apt-inp').forEach(i => { o[i.dataset.campo] = i.value.trim(); });
+    return o;
+  }).filter(g => g.grupo || g.items);
+
+  return {
+    cvHeadline:  document.getElementById('cv-headline').value.trim(),
+    cvSummary:   document.getElementById('cv-summary').value.trim(),
+    cvLanguages: document.getElementById('cv-languages').value.trim(),
+    cvSkills:    grupos,
+  };
+}
+
+function initCVats() {
+  const boton = document.getElementById('btn-add-apt');
+  if (!boton || boton.dataset.listo) return;
+  boton.dataset.listo = '1';
+
+  const s = getSite();
+  document.getElementById('cv-headline').value  = s.cvHeadline || '';
+  document.getElementById('cv-summary').value   = s.cvSummary || '';
+  document.getElementById('cv-languages').value = s.cvLanguages || '';
+  renderAptEditor();
+
+  boton.addEventListener('click', () => {
+    const c = document.getElementById('cv-aptitudes-editor');
+    c.insertAdjacentHTML('beforeend', filaApt(c.querySelectorAll('.ia-fila').length, {}));
+  });
 }
 
 /* ══════════════════════════════════════════════════════════════

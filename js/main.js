@@ -167,18 +167,40 @@ function renderProjects(filter = 'all') {
   observarTarjetas();
 }
 
+function renderHeroPiece() {
+  const fig = document.getElementById('hero-pieza');
+  if (!fig) return;
+  const p = (getProjects() || [])[0];
+  if (!p || !p.thumb) { fig.hidden = true; return; }
+
+  const title = currentLang === 'en' && p.titleEn ? p.titleEn : p.title;
+  const meta  = [p.categoryLabel, p.year].filter(Boolean).join(' · ');
+  const ver   = currentLang === 'en' ? 'View project: ' : 'Ver proyecto: ';
+
+  fig.hidden = false;
+  fig.innerHTML = `
+    <button type="button" class="hero-pieza-marco" aria-label="${ver}${title}">
+      <img src="${p.thumb}" alt="${title}" />
+    </button>
+    <figcaption class="hero-pieza-pie">
+      <span class="hero-pieza-titulo">${title}</span>
+      <span class="hero-pieza-meta">${meta}</span>
+    </figcaption>`;
+
+  fig.querySelector('.hero-pieza-marco').addEventListener('click', () => openModal(p));
+}
+
+/* Las barras de porcentaje se quitaron a propósito: un "92% de Diseño
+   Gráfico" no lo puede verificar nadie, tampoco Kevin. El campo level
+   sigue en los datos y en el panel, simplemente ya no se pinta. */
 function renderSkills() {
   const grid = document.getElementById('skills-grid');
-  grid.innerHTML = getSkills().map(s => `
-    <div class="skill-item">
-      <div class="skill-name"><span>${s.name}</span><span>${s.level}%</span></div>
-      <div class="skill-bar"><div class="skill-fill" data-level="${s.level}"></div></div>
-    </div>`).join('');
+  grid.innerHTML = getSkills()
+    .map(s => `<li class="skill-item">${s.name}</li>`).join('');
 }
 
 function renderTools() {
-  document.getElementById('tools-grid').innerHTML = getTools()
-    .map(t => `<span class="tool-pill">${t}</span>`).join('');
+  document.getElementById('tools-grid').textContent = getTools().join(' · ');
 }
 
 function renderTimeline(id, items) {
@@ -316,11 +338,19 @@ function renderIA() {
 function applySiteSettings() {
   const s = getSite();
 
-  const marco = document.querySelector('.about-portrait');
-  if (marco && s.portrait) {
-    marco.innerHTML =
-      '<img src="' + s.portrait + '" alt="' + (s.portraitAlt || 'Kevin Navarrete') + '" ' +
-      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;" />';
+  // Sin retrato cargado no se pinta el marco. Antes salía una caja
+  // vacía con la nota "sustituye este bloque por tu fotografía": eso
+  // lo leía el visitante, no solo quien administra el sitio.
+  const marco = document.getElementById('about-portrait');
+  if (marco) {
+    if (s.portrait) {
+      marco.hidden = false;
+      marco.innerHTML =
+        '<img src="' + s.portrait + '" alt="' + (s.portraitAlt || 'Kevin Navarrete') + '" />';
+    } else {
+      marco.hidden = true;
+      marco.innerHTML = '';
+    }
   }
 
   const cv = document.getElementById('cv-download-btn');
@@ -345,6 +375,7 @@ function applyTranslations() {
   });
   document.getElementById('lang-toggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
   renderProjects(currentFilter);
+  renderHeroPiece();
 }
 
 /* ── Scroll reveal ───────────────────────────────────────── */
@@ -352,18 +383,6 @@ function initReveal() {
   initRevelado();
 }
 
-function initSkillBars() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.skill-fill').forEach(f => { f.style.width = f.dataset.level + '%'; });
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  const grid = document.getElementById('skills-grid');
-  if (grid) obs.observe(grid);
-}
 
 /* ── Events ──────────────────────────────────────────────── */
 window.addEventListener('scroll', () => {
@@ -522,6 +541,7 @@ form.addEventListener('submit', async e => {
    nuevo cada vez que Kevin cambia algo. */
 function pintarTodo() {
   renderProjects();
+  renderHeroPiece();
   renderSkills();
   renderTools();
   renderTimeline('timeline-exp', getExperience());
@@ -531,7 +551,6 @@ function pintarTodo() {
   applySiteSettings();
   renderIA();
   initReveal();
-  initSkillBars();
   initEntradaPortada();
 }
 

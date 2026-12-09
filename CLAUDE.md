@@ -127,6 +127,40 @@ Todos son marcas reconocibles de página generada:
 - Flechas en botones y enlaces.
 - Parrillas de cuatro casillas numeradas: la sección de IA va en filas, título a la
   izquierda y texto a la derecha.
+- **Barras de porcentaje en habilidades** («Diseño Gráfico 92%»). Nadie puede medir
+  eso, Kevin tampoco. El campo `level` sigue en `SKILLS` y en el panel —para no
+  romper los datos guardados— pero `renderSkills()` ya no lo pinta. Si vuelve a
+  aparecer una cifra ahí, es un retroceso.
+- **Glifos sueltos como iconos** (`@`, `◎`, `◈`, `⊞` en rojo, cada uno de un peso).
+  No eran un juego de iconos y un icono no lleva color propio. El rótulo basta.
+- **Versalitas en los rótulos de contacto** (`EMAIL`, `TELÉFONO`): habían sobrevivido
+  a la limpieza del resto del sitio.
+- **Punto final en titulares.** Solo lo llevan los párrafos de varias frases.
+- **El acento no pinta cada fecha.** `timeline-period` y `cert-year` van en
+  `--ink-muted`. Un acento que sale en cada fila deja de ser acento.
+
+### La pieza de portada (`renderHeroPiece`)
+La portada era una columna de texto con la mitad derecha vacía: un portafolio de
+diseñador cuya primera pantalla no enseñaba ni una pieza. Ahora reparte en dos
+columnas y a la derecha va **el primer proyecto de `getProjects()`** —el que Kevin
+ponga de primero en el panel—, con su rótulo y un enlace a su ficha.
+
+- No se escribe en el HTML: `index.html` solo deja `<figure id="hero-pieza" hidden>`.
+- Si el proyecto no tiene `thumb`, la figura se queda oculta y la portada no se rompe.
+- `applyTranslations()` la vuelve a pintar: el título cambia de idioma con el resto.
+- Es trabajo real. No poner aquí una ilustración genérica ni una captura inventada.
+
+### El retrato: sin foto, sin marco
+Antes había un marco vacío con la instrucción *«Sustituye este bloque por tu
+fotografía en img/kevin.jpg»* dentro. **Eso lo leía el visitante**, no solo quien
+administra el sitio, y estaba en producción. Ahora `#about-portrait` nace con
+`hidden` y `applySiteSettings()` solo lo muestra si `SITE.portrait` tiene valor.
+
+### El reparto del CV
+`Experiencia` lleva 8 entradas y `Formación` 2. A columnas iguales la derecha quedaba
+en blanco unos 2.000 px. Ahora la retícula va 1.45fr / 1fr y **las certificaciones
+bajan a la columna corta** (`.cv-lateral`). Si se añaden empleos o estudios, revisar
+que el desequilibrio siga siendo razonable.
 
 ### Cursor y efectos (`js/cursor.js`, `js/efectos.js`)
 Van en módulos aparte para poder quitarlos sin tocar nada más. Condiciones que
@@ -230,7 +264,7 @@ ya eran de empleo. Si algo no cambia al editarlo, buscar la clave repetida antes
 - Hay ~9 proyectos más en Behance que no están en el sitio (LeBron escritorio y móvil,
   My Dog Heal, Politécnico, Cariñositos, lata El Bosque, Kyrie Irving, jugo natural,
   INNOVA). Se dejaron fuera a propósito: la recomendación es mostrar 8–12 bien elegidos.
-- **Subir el retrato** desde el panel (Textos del sitio → Retrato y CV). Hasta entonces se ve el marco con la nota.
+- **Subir el retrato** desde el panel (Textos del sitio → Retrato y CV). Sin él, la sección «Sobre mí» va a dos columnas sin foto, que es una composición válida: ya no se ve un marco vacío con una nota dentro.
 - Agregar URLs reales de prototipos Figma en cada proyecto UX/UI
 - ~~Reemplazar las imágenes de Unsplash~~: hecho. Las galerías son las 12 de Behance (59 imágenes reales), filtradas por el id de galería que va en el nombre de archivo del CDN, para que no se cuelen los proyectos «relacionados». Si hay que volver a descargarlas, hacerlo desde Bash: `curl` lanzado desde Python devolvía un stub de 3,7 KB.
 - **Revisar los 3 casos de estudio en borrador** (Pineda Martínez, Colegio Virtual, Logyca): son reconstrucciones a partir de las descripciones, no relatos verificados. Salen marcados como borrador en la ficha hasta que quites la marca.

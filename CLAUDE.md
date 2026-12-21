@@ -200,7 +200,7 @@ lanzar ningún error en consola.
 
 ## Funcionalidades implementadas
 **Portafolio**
-- 12 proyectos con galería (imágenes reales de Behance) y ficha detallada
+- 14 proyectos con galería y ficha detallada: 12 con imágenes de Behance y 2 tiendas propias (MURA y AFRA) con mockups en `img/`, hechos con capturas reales. `siteUrl` pinta «Ver sitio» en la ficha
 - Casos de estudio (reto / proceso / resultado) por proyecto, bilingües y opcionales
 - Filtros, galería con teclado, modo claro/oscuro, ES/EN
 - Trayectoria, certificaciones, WhatsApp

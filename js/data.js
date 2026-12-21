@@ -19,8 +19,77 @@
 // thumb: portada principal
 // images: galería (hasta ~10). Usa URLs de Unsplash o tus propias imágenes.
 // figmaUrl: (solo UX/UI) link embed de Figma. Pega aquí tu URL de prototipo.
+// siteUrl: (opcional) dirección del sitio publicado; la ficha muestra «Ver sitio».
 // col: "col-8" | "col-4" | "col-6" | "col-12"
 const PROJECTS = [
+    {
+      "id": 13,
+      "title": "MURA, tienda de cuadros personalizados",
+      "titleEn": "MURA, custom wall art store",
+      "category": "uxui",
+      "categoryLabel": "UX/UI",
+      "thumb": "img/mura-portada.webp",
+      "images": [
+        "img/mura-dispositivos.webp",
+        "img/mura-inicio.webp",
+        "img/mura-crear.webp",
+        "img/mura-producto.webp",
+        "img/mura-movil.webp"
+      ],
+      "description": "Ecommerce de cuadros para la pared, con catálogo y un creador para convertir una foto propia en cuadro. Se sube la imagen, se elige medida y laminado, y la tienda muestra el resultado sobre una pared a escala real con el precio al instante. Diseñado y desarrollado para escritorio y celular.",
+      "descriptionEn": "An online store for wall art, with a catalogue and a builder that turns your own photo into a print. You upload the image, pick a size and finish, and see it to scale on a wall with the price right there. Designed and built for desktop and mobile.",
+      "tags": [
+        "Ecommerce",
+        "UX/UI",
+        "Desarrollo web",
+        "Mobile"
+      ],
+      "client": "MURA",
+      "year": "2026",
+      "role": "Diseño UX/UI y desarrollo web",
+      "caseStudy": {
+        "challenge": "Comprar un cuadro en línea obliga a imaginar dos cosas: cuánto ocupa en la pared y si la foto aguanta ese tamaño impresa.",
+        "challengeEn": "Buying wall art online leaves you guessing at two things: how much wall it takes up, and whether your photo holds up at that size.",
+        "process": "El creador se divide en tres pasos: subir la foto, elegir medida y laminado, y encuadrarla. La vista previa pone el cuadro a escala en una sala, sugiere la medida según la forma de la imagen y avisa si la resolución no alcanza. En celular, «Crear» ocupa el centro de la barra inferior.",
+        "processEn": "The builder has three steps: upload the photo, pick a size and finish, then frame it. The preview hangs it to scale in a living room, suggests a size from the shape of the image and warns you if the resolution falls short. On mobile, “Create” sits in the middle of the bottom bar.",
+        "outcome": "Una tienda publicada, con catálogo filtrable por estilo, colección y medida, fichas de producto, favoritos, carrito y pago contra entrega.",
+        "outcomeEn": "A live store with a catalogue you can filter by style, collection and size, product pages, favourites, a cart and cash on delivery.",
+        "draft": true
+      },
+      "behanceUrl": "",
+      "figmaUrl": "",
+      "siteUrl": "https://cuadrosmura.com",
+      "col": "col-8"
+    },
+    {
+      "id": 14,
+      "title": "AFRA, tienda de ropa streetwear",
+      "titleEn": "AFRA, streetwear store",
+      "category": "uxui",
+      "categoryLabel": "UX/UI",
+      "thumb": "img/afra-portada.webp",
+      "images": [
+        "img/afra-dispositivos.webp",
+        "img/afra-catalogo.webp",
+        "img/afra-producto.webp",
+        "img/afra-movil.webp"
+      ],
+      "description": "Ecommerce de ropa urbana. El catálogo se filtra por prenda, marca y talla, y se puede ver en dos, tres o cuatro columnas. La ficha muestra las tallas disponibles y permite comprar desde el carrito o pedir por WhatsApp. Diseñado y desarrollado para escritorio y celular.",
+      "descriptionEn": "An online streetwear store. The catalogue filters by garment, brand and size, and switches between two, three or four columns. Product pages show which sizes are left and let you buy through the cart or order on WhatsApp. Designed and built for desktop and mobile.",
+      "tags": [
+        "Ecommerce",
+        "UX/UI",
+        "Desarrollo web",
+        "Mobile"
+      ],
+      "client": "AFRA (proyecto propio)",
+      "year": "2026",
+      "role": "Diseño UX/UI y desarrollo web",
+      "behanceUrl": "",
+      "figmaUrl": "",
+      "siteUrl": "https://www.wearafra.com",
+      "col": "col-4"
+    },
     {
       "id": 1,
       "title": "Manual de Marca Pineda Martínez Odontología",
@@ -406,10 +475,10 @@ const TOOLS = ["Figma","Adobe Illustrator","Photoshop","Adobe XD","InDesign","Co
 // ── EXPERIENCIA: descripciones completas del CV, sin resumir ──
 const EXPERIENCE = [
   {
-    period: "May 2025 – Actualidad",
+    period: "May 2025 – Dic 2026",
     title: "Diseñador Gráfico & Diseñador Web UX/UI",
     company: "H2A",
-    desc: "Especialista en el diseño y estructuración de experiencias de aprendizaje virtual e inducciones corporativas, transformando contenidos complejos en materiales interactivos y visualmente atractivos. Responsable de la creación de piezas de marketing educativo (banners, mailing y redes sociales) en Adobe Illustrator, complementando esta labor con la maquetación de interfaces web mediante HTML y CSS. Integro herramientas de IA para optimizar los flujos de trabajo, logrando productos digitales innovadores que combinan la pedagogía visual con una implementación técnica eficiente y moderna."
+    desc: "Especialista en el diseño y estructuración de experiencias de aprendizaje virtual e inducciones corporativas, transformando contenidos complejos en materiales interactivos y visualmente atractivos. Responsable de la creación de piezas de marketing educativo (banners, mailing y redes sociales) en Adobe Illustrator, complementando esta labor con la maquetación de interfaces web mediante HTML y CSS. Integré herramientas de IA para optimizar los flujos de trabajo, logrando productos digitales innovadores que combinan la pedagogía visual con una implementación técnica eficiente y moderna."
   },
   {
     period: "Oct 2022 – May 2025",
@@ -492,7 +561,7 @@ const SITE = {
 
   /* Sección "Cómo trabajo con IA".
      Escrita a partir de lo que ya consta en la experiencia real —
-     en H2A integra IA en los flujos de trabajo, en BlueCaribu la usó
+     en H2A integró IA en los flujos de trabajo, en BlueCaribu la usó
      para generar código y acortar ciclos. Editable desde el panel. */
   /* ── CV con normas ATS ──────────────────────────────────────
      El titular y el perfil pesan más que el resto para un filtro
@@ -551,8 +620,8 @@ const SITE = {
     {
       titulo: "Contenido complejo, material claro",
       tituloEn: "Complex content, clear material",
-      texto: "En H2A convierto documentación densa en experiencias de aprendizaje interactivas. La IA ayuda a estructurar y redactar; el criterio pedagógico y la jerarquía visual son míos.",
-      textoEn: "At H2A I turn dense documentation into interactive learning material. AI helps me structure and draft it; how it teaches and how it reads are my call."
+      texto: "En H2A convertí documentación densa en experiencias de aprendizaje interactivas. La IA ayudaba a estructurar y redactar; el criterio pedagógico y la jerarquía visual eran míos.",
+      textoEn: "At H2A I turned dense documentation into interactive learning material. AI helped me structure and draft it; how it taught and how it read were my call."
     },
     {
       titulo: "Revisión, no sustitución",
@@ -591,7 +660,7 @@ const i18n = {
     "about.title": "Diseño sistemas, no piezas sueltas",
     "about.p1": "Soy Kevin Navarrete, diseñador gráfico y UX/UI con más de 5 años de experiencia creando identidades visuales, interfaces digitales y materiales e-learning que conectan marcas con sus audiencias.",
     "about.p2": "He colaborado con empresas como BlueCaribu, Logyca, Lookers y H2A, liderando desde la conceptualización de sistemas de marca hasta el desarrollo técnico de interfaces con HTML, CSS y Figma. Integro la inteligencia artificial como herramienta estratégica en mi flujo de trabajo.",
-    "about.p3": "La parte que más me interesa es esa en la que un material denso y enredado tiene que acabar siendo algo que alguien pueda seguir sin esfuerzo. Es buena parte de lo que hago hoy en H2A.",
+    "about.p3": "La parte que más me interesa es esa en la que un material denso y enredado tiene que acabar siendo algo que alguien pueda seguir sin esfuerzo. Fue buena parte de mi trabajo en H2A.",
     "about.skills": "Habilidades",
     "about.tools": "Herramientas",
     "cv.label": "Trayectoria",
@@ -648,7 +717,7 @@ const i18n = {
     "about.title": "I design systems, not one-off pieces",
     "about.p1": "I'm Kevin Navarrete, a graphic and UX/UI designer. For the past five years I have been building visual identities, digital interfaces and e-learning material for brands and the people who end up using them.",
     "about.p2": "I have worked with BlueCaribu, Logyca, Lookers and H2A, taking brand systems from the first sketch through to the interfaces themselves — designed in Figma, then built in HTML and CSS. AI is part of how I work, not a label I stick on it.",
-    "about.p3": "The part I like best is the one where dense, tangled material has to turn into something a person can follow without effort. That is a good share of what I do at H2A.",
+    "about.p3": "The part I like best is the one where dense, tangled material has to turn into something a person can follow without effort. That was a good share of my work at H2A.",
     "about.skills": "Skills",
     "about.tools": "Tools",
     "cv.label": "Background",

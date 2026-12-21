@@ -183,6 +183,7 @@ function fillProjectForm(p) {
   document.getElementById('pf-tags').value       = (p.tags || []).join(', ');
   document.getElementById('pf-behanceUrl').value = p.behanceUrl || '';
   document.getElementById('pf-figmaUrl').value   = p.figmaUrl || '';
+  document.getElementById('pf-siteUrl').value    = p.siteUrl || '';
   const imgs = p.images || (p.thumb ? [p.thumb] : []);
   document.getElementById('pf-images').value     = imgs.join('\n');
 
@@ -205,7 +206,7 @@ function clearProjectForm() {
   });
   const draft = document.getElementById('pf-cs-draft'); if (draft) draft.checked = false;
   ['pf-title','pf-titleEn','pf-client','pf-year','pf-role',
-   'pf-desc','pf-descEn','pf-tags','pf-behanceUrl','pf-figmaUrl','pf-images'].forEach(id => {
+   'pf-desc','pf-descEn','pf-tags','pf-behanceUrl','pf-figmaUrl','pf-siteUrl','pf-images'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('pf-category').value = 'branding';
@@ -257,6 +258,7 @@ document.getElementById('btn-save-project').addEventListener('click', () => {
     role:        document.getElementById('pf-role').value.trim(),
     behanceUrl:  document.getElementById('pf-behanceUrl').value.trim(),
     figmaUrl:    document.getElementById('pf-figmaUrl').value.trim(),
+    siteUrl:     document.getElementById('pf-siteUrl').value.trim(),
   };
 
   // Caso de estudio: solo se adjunta si tiene algo escrito, para no

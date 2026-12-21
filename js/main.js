@@ -97,6 +97,7 @@ function openModal(p) {
 
   const tagsEl = document.getElementById('modal-tags');
   let tagsHtml = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  if (p.siteUrl) tagsHtml += `<a href="${p.siteUrl}" target="_blank" rel="noopener" class="modal-tag" style="border-color:var(--accent);color:var(--accent);">${lang === 'en' ? 'View site' : 'Ver sitio'}</a>`;
   if (p.behanceUrl) tagsHtml += `<a href="${p.behanceUrl}" target="_blank" class="modal-tag" style="border-color:var(--accent);color:var(--accent);">Ver en Behance</a>`;
   tagsEl.innerHTML = tagsHtml;
 

@@ -369,30 +369,6 @@ const PROJECTS = [
       "col": "col-4"
     },
     {
-      "id": 11,
-      "title": "Flyer Promocional Jenesano Boyacá",
-      "titleEn": "Jenesano Boyacá Promotional Flyer",
-      "category": "branding",
-      "categoryLabel": "Branding",
-      "thumb": "https://mir-s3-cdn-cf.behance.net/projects/404/bc0cd9137862597.Y3JvcCw4MDgsNjMyLDAsMA.jpg",
-      "images": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/7b4645137862597.621312bbb4818.jpg"
-      ],
-      "description": "Diseño de flyer promocional para el municipio de Jenesano, Boyacá. Pieza publicitaria orientada al turismo local con identidad visual que resalta la cultura y el atractivo natural de la región.",
-      "descriptionEn": "Promotional flyer design for the municipality of Jenesano, Boyacá. Advertising piece oriented to local tourism with visual identity that highlights the culture and natural appeal of the region.",
-      "tags": [
-        "Diseño editorial",
-        "Turismo",
-        "Illustrator",
-        "Impresión"
-      ],
-      "client": "Jenesano, Boyacá",
-      "year": "2022",
-      "role": "Diseñador Gráfico",
-      "behanceUrl": "https://www.behance.net/gallery/137862597/Flyer-Promocional-Jenesano-Boyaca",
-      "col": "col-4"
-    },
-    {
       "id": 3,
       "title": "App para Adopción de Mascotas",
       "titleEn": "Pet Adoption App",
@@ -415,33 +391,6 @@ const PROJECTS = [
       "role": "UX/UI Designer",
       "behanceUrl": "https://www.behance.net/gallery/138433671/App-para-Adopcion-de-Mascotas",
       "figmaUrl": "https://www.figma.com/proto/example-mascotas",
-      "col": "col-4"
-    },
-    {
-      "id": 6,
-      "title": "Prototipo — App Renta de Autos",
-      "titleEn": "Prototype — Car Rental App",
-      "category": "uxui",
-      "categoryLabel": "UX/UI",
-      "thumb": "https://mir-s3-cdn-cf.behance.net/projects/404/2f2016139346567.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
-      "images": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/24e163139346567.622e456fae8d1.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/f5985c139346567.622e456faef21.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ab89c1139346567.622e456faf537.jpg"
-      ],
-      "description": "Prototipo de concepto para aplicación móvil de renta de autos. Flujos completos de usuario: búsqueda, selección de vehículo, reserva y pago. Diseño centrado en la simplicidad del proceso y la confianza del usuario en la transacción.",
-      "descriptionEn": "Concept prototype for a car rental mobile app. Complete user flows: search, vehicle selection, booking and payment. Design centered on process simplicity and user trust in the transaction.",
-      "tags": [
-        "Mobile Design",
-        "Figma",
-        "Prototipado",
-        "UX"
-      ],
-      "client": "Proyecto de concepto",
-      "year": "2022",
-      "role": "UX/UI Designer",
-      "behanceUrl": "https://www.behance.net/gallery/139346567/Prototipo-concepto-de-app-para-renta-de-autos",
-      "figmaUrl": "https://www.figma.com/proto/example-autos",
       "col": "col-4"
     },
     {
@@ -473,96 +422,7 @@ const PROJECTS = [
       "behanceUrl": "https://www.behance.net/gallery/142442963/Prototipo-Landing-Page-Red5G-concepto",
       "figmaUrl": "https://www.figma.com/proto/example-5g",
       "col": "col-4"
-    },
-    {
-      "id": 9,
-      "title": "Campaña Redes Sociales Yanbal",
-      "titleEn": "Yanbal Social Media Campaign",
-      "category": "branding",
-      "categoryLabel": "Branding",
-      "thumb": "https://mir-s3-cdn-cf.behance.net/projects/404/35ed5b137863125.Y3JvcCwzNDY4LDI3MTMsNjAwOSww.jpg",
-      "images": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400/f512b6137863125.621316436a891.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/5d96d5137863125.621316436b07e.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/d7cdcc137863125.6213164369a22.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ce9884137863125.621316436a228.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/ba1901137863125.621316436b7bf.jpg"
-      ],
-      "description": "Concepto de campaña para redes sociales de Yanbal. Desarrollo de línea gráfica, sistema de piezas para distintos formatos digitales y propuesta de storytelling visual coherente con la identidad de la marca de cosméticos y joyería.",
-      "descriptionEn": "Campaign concept for Yanbal social media. Development of graphic line, pieces system for different digital formats and visual storytelling proposal consistent with the cosmetics and jewelry brand identity.",
-      "tags": [
-        "Social Media",
-        "Campaña digital",
-        "Branding",
-        "Illustrator"
-      ],
-      "client": "Proyecto de concepto",
-      "year": "2022",
-      "role": "Diseñador Gráfico",
-      "behanceUrl": "https://www.behance.net/gallery/137863125/Concepto-Campana-de-Redes-Sociales-Yanbal",
-      "col": "col-6"
-    },
-    {
-      "id": 10,
-      "title": "Prototipo Renovación App Picap",
-      "titleEn": "Picap App Renewal Prototype",
-      "category": "uxui",
-      "categoryLabel": "UX/UI",
-      "thumb": "https://mir-s3-cdn-cf.behance.net/projects/404/748a54140713837.Y3JvcCw5NjksNzU4LDIwNCww.jpg",
-      "images": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/9115e1140713837.624639594490d.jpg"
-      ],
-      "description": "Concepto de renovación de la aplicación móvil de Picap, plataforma de movilidad urbana en moto. Análisis de la app actual, identificación de oportunidades de mejora en UX y propuesta de rediseño de flujos principales con prototipo de alta fidelidad.",
-      "descriptionEn": "Renewal concept for Picap's mobile app, an urban motorcycle mobility platform. Analysis of the current app, UX improvement opportunity identification and high-fidelity prototype redesign proposal for main flows.",
-      "tags": [
-        "Mobile Design",
-        "Figma",
-        "UX Research",
-        "Rediseño"
-      ],
-      "client": "Picap (concepto)",
-      "year": "2022",
-      "role": "UX/UI Designer",
-      "behanceUrl": "https://www.behance.net/gallery/140713837/Prototipo-concepto-de-renovacion-app-picap",
-      "figmaUrl": "https://www.figma.com/proto/example-picap",
-      "col": "col-4"
-    },
-    {
-      "id": 12,
-      "title": "Concepto Ambientador Chocolatina JET",
-      "titleEn": "Chocolatina JET Air Freshener Concept",
-      "category": "branding",
-      "categoryLabel": "Branding",
-      "thumb": "https://mir-s3-cdn-cf.behance.net/projects/404/c8d902137862461.Y3JvcCwxMDg0LDg0NywwLDExNQ.jpg",
-      "images": [
-        "https://mir-s3-cdn-cf.behance.net/project_modules/hd/d7f05b137862461.621311c2a89ea.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d5801b137862461.621311c2a7ceb.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/f63f59137862461.621311c2a82d3.jpg",
-        "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/8eea55137862461.621311c2a909b.jpg"
-      ],
-      "description": "Concepto creativo de producto: ambientador con olor a Chocolatina JET, icónica marca colombiana. Diseño de empaque, identidad del producto y presentación visual del concepto. 130 visualizaciones en Behance.",
-      "descriptionEn": "Creative product concept: air freshener with Chocolatina JET scent, iconic Colombian brand. Package design, product identity and visual concept presentation. 130 views on Behance.",
-      "tags": [
-        "Packaging",
-        "Branding",
-        "Concepto creativo",
-        "Illustrator"
-      ],
-      "client": "Proyecto de concepto",
-      "year": "2022",
-      "role": "Diseñador Gráfico",
-      "behanceUrl": "https://www.behance.net/gallery/137862461/Concepto-ambientador-olor-a-chocolatina-JET",
-      "col": "col-4"
     }
-  ];
-
-const SKILLS = [
-  { name: "Diseño Gráfico", level: 92 },
-  { name: "UX/UI Design", level: 88 },
-  { name: "Figma", level: 90 },
-  { name: "HTML & CSS / Sass", level: 80 },
-  { name: "Branding & Identidad", level: 88 },
-  { name: "E-learning / Articulate", level: 78 }
 ];
 
 const TOOLS = ["Figma","Adobe Illustrator","Photoshop","Adobe XD","InDesign","Corel Draw","After Effects","Premiere","Articulate Storyline","HTML","CSS","Sass","Webflow","IA (integración)"];

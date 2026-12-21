@@ -55,7 +55,7 @@ const PROJECTS = [
         "outcome": "Una tienda publicada, con catálogo filtrable por estilo, colección y medida, fichas de producto, favoritos, carrito y pago contra entrega.",
         "outcomeEn": "A live store with a catalogue you can filter by style, collection and size, product pages, favourites, a cart and cash on delivery."
       },
-      "behanceUrl": "",
+      "behanceUrl": "https://www.behance.net/gallery/260299121/MURA-tienda-de-cuadros-personalizados",
       "figmaUrl": "",
       "siteUrl": "https://cuadrosmura.com",
       "col": "col-8"
@@ -84,7 +84,7 @@ const PROJECTS = [
       "client": "AFRA (proyecto propio)",
       "year": "2026",
       "role": "Diseño UX/UI y desarrollo web",
-      "behanceUrl": "",
+      "behanceUrl": "https://www.behance.net/gallery/260299179/AFRA-tienda-de-ropa-streetwear",
       "figmaUrl": "",
       "siteUrl": "https://www.wearafra.com",
       "col": "col-4"
@@ -118,7 +118,7 @@ const PROJECTS = [
       "client": "Frifroc",
       "year": "2026",
       "role": "Diseñador de marca",
-      "behanceUrl": "",
+      "behanceUrl": "https://www.behance.net/gallery/260299247/Manual-de-Marca-Frifroc",
       "figmaUrl": "",
       "col": "col-4"
     },
@@ -149,7 +149,7 @@ const PROJECTS = [
       "client": "Josefa Burgerhouse",
       "year": "2026",
       "role": "Diseñador de marca",
-      "behanceUrl": "",
+      "behanceUrl": "https://www.behance.net/gallery/260299277/Manual-de-Marca-Josefa-Burgerhouse",
       "figmaUrl": "",
       "col": "col-4"
     },
@@ -230,7 +230,7 @@ const PROJECTS = [
       "client": "Campaña Jacqueline Caro",
       "year": "2025",
       "role": "Diseñador de marca",
-      "behanceUrl": "",
+      "behanceUrl": "https://www.behance.net/gallery/260299323/Manual-de-Marca-Jacqueline-Caro",
       "figmaUrl": "",
       "col": "col-4"
     },

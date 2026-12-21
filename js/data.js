@@ -53,8 +53,7 @@ const PROJECTS = [
         "process": "El creador se divide en tres pasos: subir la foto, elegir medida y laminado, y encuadrarla. La vista previa pone el cuadro a escala en una sala, sugiere la medida según la forma de la imagen y avisa si la resolución no alcanza. En celular, «Crear» ocupa el centro de la barra inferior.",
         "processEn": "The builder has three steps: upload the photo, pick a size and finish, then frame it. The preview hangs it to scale in a living room, suggests a size from the shape of the image and warns you if the resolution falls short. On mobile, “Create” sits in the middle of the bottom bar.",
         "outcome": "Una tienda publicada, con catálogo filtrable por estilo, colección y medida, fichas de producto, favoritos, carrito y pago contra entrega.",
-        "outcomeEn": "A live store with a catalogue you can filter by style, collection and size, product pages, favourites, a cart and cash on delivery.",
-        "draft": true
+        "outcomeEn": "A live store with a catalogue you can filter by style, collection and size, product pages, favourites, a cart and cash on delivery."
       },
       "behanceUrl": "",
       "figmaUrl": "",
@@ -88,6 +87,70 @@ const PROJECTS = [
       "behanceUrl": "",
       "figmaUrl": "",
       "siteUrl": "https://www.wearafra.com",
+      "col": "col-4"
+    },
+    {
+      "id": 15,
+      "title": "Manual de Marca Frifroc",
+      "titleEn": "Brand Manual — Frifroc",
+      "category": "branding",
+      "categoryLabel": "Branding",
+      "thumb": "img/frifroc-mockup.webp",
+      "images": [
+        "img/frifroc-portada.webp",
+        "img/frifroc-versiones.webp",
+        "img/frifroc-sistema.webp",
+        "img/frifroc-color.webp",
+        "img/frifroc-tipografia.webp",
+        "img/frifroc-recursos.webp",
+        "img/frifroc-caja.webp",
+        "img/frifroc-bolsas.webp",
+        "img/frifroc-stickers.webp"
+      ],
+      "description": "Manual de identidad para una marca boyacense de venta y reparación de celulares. Define las versiones de la rana y del logotipo, tres niveles del símbolo según el tamaño, color, tipografía y un patrón sacado de las ventosas de la rana. Llega hasta empaques, bolsas de entrega y stickers de garantía.",
+      "descriptionEn": "Identity manual for a phone sales and repair brand from Boyacá, Colombia. It sets out the versions of the frog and wordmark, three levels of the symbol depending on size, color, type and a pattern drawn from the frog's toe pads. It goes all the way to boxes, repair bags and warranty stickers.",
+      "tags": [
+        "Branding",
+        "Manual de marca",
+        "Illustrator",
+        "Empaques"
+      ],
+      "client": "Frifroc",
+      "year": "2026",
+      "role": "Diseñador de marca",
+      "behanceUrl": "",
+      "figmaUrl": "",
+      "col": "col-4"
+    },
+    {
+      "id": 16,
+      "title": "Manual de Marca Josefa Burgerhouse",
+      "titleEn": "Brand Manual — Josefa Burgerhouse",
+      "category": "branding",
+      "categoryLabel": "Branding",
+      "thumb": "img/josefa-mockup.webp",
+      "images": [
+        "img/josefa-portada.webp",
+        "img/josefa-logotipo.webp",
+        "img/josefa-versiones.webp",
+        "img/josefa-isotipo.webp",
+        "img/josefa-color.webp",
+        "img/josefa-menu.webp",
+        "img/josefa-empaques.webp"
+      ],
+      "description": "Manual de identidad de 30 páginas para una hamburguesería de Jenesano, Boyacá. Reúne el logotipo y sus versiones, la «J» como firma corta, una paleta de carbón, crema y bronce, la jerarquía tipográfica del menú, la voz de la marca y su aplicación en empaques, uniformes y fachada.",
+      "descriptionEn": "A 30-page identity manual for a burger restaurant in Jenesano, Boyacá. It covers the logo and its versions, the “J” as a short signature, a charcoal, cream and bronze palette, the type hierarchy for the menu, the brand voice and how it all lands on packaging, uniforms and signage.",
+      "tags": [
+        "Branding",
+        "Manual de marca",
+        "Identidad visual",
+        "Empaques"
+      ],
+      "client": "Josefa Burgerhouse",
+      "year": "2026",
+      "role": "Diseñador de marca",
+      "behanceUrl": "",
+      "figmaUrl": "",
       "col": "col-4"
     },
     {
@@ -138,6 +201,38 @@ const PROJECTS = [
       },
       "behanceUrl": "https://www.behance.net/gallery/219375339/Manual-de-Marca-Pineda-Martinez-Odontologia",
       "col": "col-8"
+    },
+    {
+      "id": 17,
+      "title": "Manual de Marca Jacqueline Caro",
+      "titleEn": "Brand Manual — Jacqueline Caro",
+      "category": "branding",
+      "categoryLabel": "Branding",
+      "thumb": "img/jacqueline-mockup.webp",
+      "images": [
+        "img/jacqueline-portada.webp",
+        "img/jacqueline-construccion.webp",
+        "img/jacqueline-versiones.webp",
+        "img/jacqueline-eslogan.webp",
+        "img/jacqueline-tipografia.webp",
+        "img/jacqueline-color.webp",
+        "img/jacqueline-papeleria.webp",
+        "img/jacqueline-pendon.webp"
+      ],
+      "description": "Identidad para una campaña política en Boyacá. El nombre se apoya en el mapa del departamento y el eslogan cambia una sola palabra según el tema: Boyacá, salud, deporte. El manual, de 33 páginas, incluye construcción, usos correctos, color, tipografía, papelería y pendones.",
+      "descriptionEn": "Identity for a political campaign in Boyacá, Colombia. The name sits on the map of the region, and the slogan swaps a single word depending on the topic: Boyacá, health, sport. The 33-page manual covers construction, correct use, color, type, stationery and banners.",
+      "tags": [
+        "Branding",
+        "Manual de marca",
+        "Illustrator",
+        "Campaña política"
+      ],
+      "client": "Campaña Jacqueline Caro",
+      "year": "2025",
+      "role": "Diseñador de marca",
+      "behanceUrl": "",
+      "figmaUrl": "",
+      "col": "col-4"
     },
     {
       "id": 2,

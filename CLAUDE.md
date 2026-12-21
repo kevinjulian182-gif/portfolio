@@ -200,7 +200,7 @@ lanzar ningún error en consola.
 
 ## Funcionalidades implementadas
 **Portafolio**
-- 14 proyectos con galería y ficha detallada: 12 con imágenes de Behance y 2 tiendas propias (MURA y AFRA) con mockups en `img/`, hechos con capturas reales. `siteUrl` pinta «Ver sitio» en la ficha
+- 17 proyectos con galería y ficha detallada: 12 con imágenes de Behance, 2 tiendas (MURA y AFRA) con mockups de capturas reales y 3 manuales de marca (Frifroc, Josefa, Jacqueline Caro) sacados de sus archivos, todo en `img/`. Atenea y Xanter NO son de Kevin: no agregarlos. `siteUrl` pinta «Ver sitio» en la ficha
 - Casos de estudio (reto / proceso / resultado) por proyecto, bilingües y opcionales
 - Filtros, galería con teclado, modo claro/oscuro, ES/EN
 - Trayectoria, certificaciones, WhatsApp
